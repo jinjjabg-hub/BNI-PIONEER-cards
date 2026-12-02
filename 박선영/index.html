@@ -648,7 +648,7 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
     </a>
   </div>
   <div class="link-row">
-    <a class="link-tile" href="https://jinjjabg-hub.github.io/MANDU/?u=shieldysafety&dm=1" target="_blank" rel="noopener" aria-label="MANDU">
+    <a class="link-tile" href="https://mandu.bizmy.net/?u=kdshieldy&dm=1" target="_blank" rel="noopener" aria-label="MANDU">
       <img src="https://cardbook.bizmy.net/mandu-icon.png" alt="MANDU" width="56" height="56">
     </a>
     <a class="link-tile" href="https://www.instagram.com/kyoungdong_/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -705,17 +705,6 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
       </button>
     </div>
     <button class="share-cancel" onclick="closeShare()">취소</button>
-  </div>
-</div>
-
-<!-- 만두 연결 (카드 주인 전용, 방문자는 무시해도 되는 위치) -->
-<div class="mandu-activate-wrap" style="padding:14px 20px 4px;text-align:center;">
-  <button id="mandu-activate-btn" onclick="activateMandu()"
-    style="background:none;border:1px solid rgba(201,168,76,0.3);color:var(--muted-dark);font-size:10.5px;padding:7px 14px;border-radius:20px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">
-    💬 본인 비즈홈이신가요? 만두 연결하기 (1회)
-  </button>
-  <div id="mandu-activate-done" style="display:none;font-size:10.5px;color:var(--gold);padding:7px 0;">
-    ✅ 만두 연결 완료 — 이제 이 카드로 DM을 받을 수 있어요
   </div>
 </div>
 
@@ -821,88 +810,6 @@ function shareQR() { window.open('qr.png', '_blank'); closeShare(); }
   }, { passive: true });
 
   auto();
-})();
-
-/* ── 만두 원클릭 연결 (카드 주인 전용) ──────────────────────────
-   구글 로그인 1번 → manduid_index/park-sunyoung 문서에 uid 자동 등록.
-   MANDU 링크(?u=park-sunyoung)는 카드 제작 시점에 이미 고정돼 있으므로
-   *아무도(송승훈 포함) 링크를 중간에서 복사·전달·붙여넣기 할 필요가 없다.*
-   save-to-cardbook.js가 이미 firebase를 로드해두므로 그걸 재사용한다. */
-async function _manduWaitFirebase(maxTries) {
-  let tries = 0;
-  while ((typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) && tries < (maxTries || 50)) {
-    await new Promise(r => setTimeout(r, 100));
-    tries++;
-  }
-  return typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length > 0;
-}
-
-async function _manduFinishActivate(user) {
-  const slug = 'park-sunyoung';
-  const db = firebase.firestore();
-
-  // 이미 다른 uid로 연결돼 있으면 덮어쓰지 않음 (실수·장난 클릭으로부터 카드 보호)
-  const existing = await db.collection('manduid_index').doc(slug).get();
-  if (existing.exists && existing.data().uid !== user.uid) {
-    const btn = document.getElementById('mandu-activate-btn');
-    if (btn) btn.style.display = 'none';
-    const done = document.getElementById('mandu-activate-done');
-    if (done) { done.textContent = dicaT('ℹ️ 이미 연결된 비즈홈이에요'); done.style.display = 'block'; }
-    return;
-  }
-
-  await db.collection('users').doc(user.uid).set({
-    uid: user.uid, displayName: user.displayName || '', photoURL: user.photoURL || '',
-    email: user.email || '', manduid: slug
-  }, { merge: true });
-  await db.collection('manduid_index').doc(slug).set({
-    uid: user.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }, { merge: true });
-  const btn = document.getElementById('mandu-activate-btn');
-  const done = document.getElementById('mandu-activate-done');
-  if (btn) btn.style.display = 'none';
-  if (done) done.style.display = 'block';
-}
-
-async function activateMandu() {
-  if (!confirm(dicaT('본인 비즈홈이 맞나요?\n구글 로그인하면 이 비즈홈으로 만두 DM을 받을 수 있게 연결돼요.'))) return;
-  const btn = document.getElementById('mandu-activate-btn');
-  if (btn) { btn.disabled = true; btn.textContent = dicaT('연결 중...'); }
-  const ready = await _manduWaitFirebase();
-  if (!ready) {
-    if (btn) { btn.disabled = false; btn.textContent = dicaT('💬 본인 비즈홈이신가요? 만두 연결하기 (1회)'); }
-    alert(dicaT('연결 실패. 잠시 후 다시 시도해주세요.'));
-    return;
-  }
-  try {
-    const auth = firebase.auth();
-    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    const provider = new firebase.auth.GoogleAuthProvider();
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isMobile) {
-      sessionStorage.setItem('_manduPendingSlug', 'park-sunyoung');
-      await auth.signInWithRedirect(provider);
-      return; // 리다이렉트 후 아래 즉시실행 블록에서 이어짐
-    }
-    const result = await auth.signInWithPopup(provider);
-    await _manduFinishActivate(result.user);
-  } catch (e) {
-    console.error('만두 연결 실패:', e);
-    if (btn) { btn.disabled = false; btn.textContent = dicaT('💬 본인 비즈홈이신가요? 만두 연결하기 (1회)'); }
-    alert(dicaT('연결 중 오류가 발생했어요.'));
-  }
-}
-
-// 모바일 리다이렉트 로그인 복귀 처리
-(async function () {
-  if (!sessionStorage.getItem('_manduPendingSlug')) return;
-  const ready = await _manduWaitFirebase();
-  sessionStorage.removeItem('_manduPendingSlug');
-  if (!ready) return;
-  try {
-    const res = await firebase.auth().getRedirectResult();
-    if (res && res.user) await _manduFinishActivate(res.user);
-  } catch (e) { console.error(e); }
 })();
 </script>
 <script>
