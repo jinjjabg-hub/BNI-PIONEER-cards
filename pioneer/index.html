@@ -1314,14 +1314,14 @@ function initPortfolio() {
   auto();
 }
 
-/* ── 갤러리 불러오기: portfolio1~10.jpg 중 실제로 있는 사진만 순서대로 ── */
+/* ── 갤러리 불러오기: portfolio1~15.jpg 중 실제로 있는 사진만 순서대로 (사진 순서를 바꾸면 GALLERY_VER를 올려 옛 사진 캐시를 피한다) ── */
 (function () {
-  const MAX = 10;
+  const MAX = 15, GALLERY_VER = 2;
   const probes = Array.from({ length: MAX }, (_, i) => new Promise(res => {
     const img = new Image();
-    img.onload = () => res(`portfolio${i + 1}.jpg`);
+    img.onload = () => res(`portfolio${i + 1}.jpg?v=${GALLERY_VER}`);
     img.onerror = () => res(null);
-    img.src = `portfolio${i + 1}.jpg`;
+    img.src = `portfolio${i + 1}.jpg?v=${GALLERY_VER}`;
   }));
   Promise.all(probes).then(list => {
     const found = list.filter(Boolean);
