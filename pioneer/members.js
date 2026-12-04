@@ -39,5 +39,5 @@ window.PIONEER_MEMBERS = [
   { name:'김여련', job:{kr:'변호사', en:'Attorney', jp:'弁護士', cn:'律师', hi:'वकील'}, card:'cards/lawyer.jpg', tel:'010-4758-5457' },
   { name:'최소은', job:{kr:'농산물(마늘·생강) 도소매', en:'Produce wholesale & retail (garlic, ginger)', jp:'農産物（にんにく・生姜）卸売・小売', cn:'农产品（大蒜·生姜）批发零售', hi:'कृषि उत्पाद (लहसुन, अदरक) थोक व खुदरा'} },
   { name:'송이', job:{kr:'대물보험', en:'Property damage insurance', jp:'対物保険', cn:'财产损失保险', hi:'संपत्ति क्षति बीमा'}, card:'cards/damage-insurance.jpg', tel:'010-6707-1742' },
-  { name:'이다경', job:{kr:'식자재유통', en:'Food ingredient distribution', jp:'食材流通', cn:'食材流通', hi:'खाद्य सामग्री वितरण'} },
+  { name:'이다경', job:{kr:'식자재유통', en:'Food ingredient distribution', jp:'食材流通', cn:'食材流通', hi:'खाद्य सामग्री वितरण'}, card:'cards/food-distribution.jpg', tel:'010-6649-1138' },
 ];
