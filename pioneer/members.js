@@ -27,7 +27,7 @@ window.PIONEER_MEMBERS = [
   { name:'정상현', job:{kr:'해외보험금융', en:'Overseas insurance & finance', jp:'海外保険金融', cn:'海外保险金融', hi:'विदेशी बीमा व वित्त'}, home:'../정상현/' },
   { name:'마루이', job:{kr:'맞춤 수제 양복', en:'Custom tailored suits', jp:'オーダーメイドスーツ', cn:'定制手工西装', hi:'कस्टम सिले सूट'}, card:'cards/suit.jpg', tel:'010-4097-4854' },
   { name:'문성우', job:{kr:'요식업(고기구이)', en:'Restaurant (grilled meat)', jp:'飲食業（焼肉）', cn:'餐饮（烤肉）', hi:'रेस्टोरेंट (ग्रिल्ड मीट)'}, card:'cards/bbq.jpg', tel:'010-6695-9659' },
-  { name:'윤민수', job:{kr:'태닝', en:'Tanning salon', jp:'日焼けサロン', cn:'美黑', hi:'टैनिंग सैलून'}, home:'../윤민수/' },
+  { name:'윤민수', job:{kr:'주거 인테리어·3D 설계', en:'Residential interiors & 3D design', jp:'住宅インテリア・3D設計', cn:'住宅装修·3D设计', hi:'आवासीय इंटीरियर व 3D डिज़ाइन'}, card:'cards/interior-design.jpg', tel:'010-3166-7241' },
   { name:'이수민', job:{kr:'기름·곡물 가공품', en:'Oil & grain products', jp:'油・穀物加工品', cn:'油品·谷物加工品', hi:'तेल व अनाज उत्पाद'}, card:'cards/oil.jpg', tel:'010-2890-2753' },
   { name:'박지형', job:{kr:'세무', en:'Tax services', jp:'税務', cn:'税务', hi:'टैक्स सेवाएँ'}, card:'cards/tax.jpg', tel:'010-8759-9115' },
   { name:'박병준', job:{kr:'소파·가구 제작', en:'Sofa & furniture making', jp:'ソファ・家具製作', cn:'沙发·家具制作', hi:'सोफ़ा व फ़र्नीचर निर्माण'}, card:'cards/furniture.jpg', tel:'010-5090-8254' },
@@ -37,7 +37,8 @@ window.PIONEER_MEMBERS = [
   { name:'오예준', job:{kr:'커튼·블라인드', en:'Curtains & blinds', jp:'カーテン・ブラインド', cn:'窗帘·百叶窗', hi:'पर्दे व ब्लाइंड्स'}, card:'cards/curtain.jpg', tel:'010-4311-9401' },
   { name:'이훈', job:{kr:'병원컨설팅', en:'Hospital consulting', jp:'病院コンサルティング', cn:'医院咨询', hi:'अस्पताल परामर्श'}, card:'cards/hospital.jpg', tel:'010-2555-8258' },
   { name:'김여련', job:{kr:'변호사', en:'Attorney', jp:'弁護士', cn:'律师', hi:'वकील'}, card:'cards/lawyer.jpg', tel:'010-4758-5457' },
-  { name:'최소은', job:{kr:'농산물(마늘·생강) 도소매', en:'Produce wholesale & retail (garlic, ginger)', jp:'農産物（にんにく・生姜）卸売・小売', cn:'农产品（大蒜·生姜）批发零售', hi:'कृषि उत्पाद (लहसुन, अदरक) थोक व खुदरा'} },
   { name:'송이', job:{kr:'대물보험', en:'Property damage insurance', jp:'対物保険', cn:'财产损失保险', hi:'संपत्ति क्षति बीमा'}, card:'cards/damage-insurance.jpg', tel:'010-6707-1742' },
+  { name:'최소은', job:{kr:'농산물(마늘·생강) 도소매', en:'Produce wholesale & retail (garlic, ginger)', jp:'農産物（にんにく・生姜）卸売・小売', cn:'农产品（大蒜·生姜）批发零售', hi:'कृषि उत्पाद (लहसुन, अदरक) थोक व खुदरा'}, card:'cards/produce.jpg', tel:'010-2553-6201' },
   { name:'이다경', job:{kr:'식자재유통', en:'Food ingredient distribution', jp:'食材流通', cn:'食材流通', hi:'खाद्य सामग्री वितरण'}, card:'cards/food-distribution.jpg', tel:'010-6649-1138' },
+  { name:'이은주', job:{kr:'수산물 유통·가공', en:'Seafood distribution & processing', jp:'水産物の流通・加工', cn:'水产品流通·加工', hi:'समुद्री भोजन वितरण व प्रसंस्करण'}, card:'cards/seafood.jpg', tel:'010-4180-9488' },
 ];
