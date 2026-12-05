@@ -13,7 +13,6 @@ window.PIONEER_MEMBERS = [
   { name:'김경태', job:{kr:'상조서비스', en:'Funeral services', jp:'葬儀サービス', cn:'殡葬服务', hi:'अंतिम संस्कार सेवाएँ'}, home:'../김경태/' },
   { name:'심학봉', job:{kr:'손해보험', en:'Property & casualty insurance', jp:'損害保険', cn:'财产保险', hi:'संपत्ति व दुर्घटना बीमा'}, card:'cards/pc-insurance.jpg', tel:'010-5535-4004' },
   { name:'이화춘', job:{kr:'반영구 뷰티', en:'Semi-permanent makeup', jp:'アートメイク', cn:'半永久化妆', hi:'सेमी-परमानेंट मेकअप'}, home:'../이화춘/' },
-  { name:'최경수', job:{kr:'휴대폰·통신', en:'Mobile phones & telecom', jp:'携帯電話・通信', cn:'手机·通信', hi:'मोबाइल फ़ोन व टेलीकॉम'}, card:'cards/mobile.jpg', tel:'010-4194-6666' },
   { name:'이소연', job:{kr:'미술교육', en:'Art education', jp:'美術教育', cn:'美术教育', hi:'कला शिक्षा'}, card:'cards/art.jpg', tel:'010-9011-8318' },
   { name:'임춘식', job:{kr:'꽃·화환 유통', en:'Flowers & wreath distribution', jp:'花・花輪の流通', cn:'鲜花·花环流通', hi:'फूल व पुष्पमाला वितरण'}, home:'../임춘식/' },
   { name:'정명수', job:{kr:'에어컨 설치·관리', en:'A/C installation & maintenance', jp:'エアコン設置・管理', cn:'空调安装·维护', hi:'एसी इंस्टॉलेशन व रखरखाव'}, card:'cards/aircon.jpg', tel:'010-7287-8707' },
