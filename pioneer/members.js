@@ -40,4 +40,6 @@ window.PIONEER_MEMBERS = [
   { name:'최소은', job:{kr:'농산물(마늘·생강) 도소매', en:'Produce wholesale & retail (garlic, ginger)', jp:'農産物（にんにく・生姜）卸売・小売', cn:'农产品（大蒜·生姜）批发零售', hi:'कृषि उत्पाद (लहसुन, अदरक) थोक व खुदरा'}, card:'cards/produce.jpg', tel:'010-2553-6201' },
   { name:'이다경', job:{kr:'식자재유통', en:'Food ingredient distribution', jp:'食材流通', cn:'食材流通', hi:'खाद्य सामग्री वितरण'}, card:'cards/food-distribution.jpg', tel:'010-6649-1138' },
   { name:'이은주', job:{kr:'수산물 유통·가공', en:'Seafood distribution & processing', jp:'水産物の流通・加工', cn:'水产品流通·加工', hi:'समुद्री भोजन वितरण व प्रसंस्करण'}, card:'cards/seafood.jpg', tel:'010-4180-9488' },
+  { name:'구현아', job:{kr:'매나테크', en:'Maenatech', jp:'매나테크', cn:'매나테크', hi:'매나테크'} },
+  { name:'권대명', job:{kr:'자동차(르노코리아)', en:'Automobiles (Renault Korea)', jp:'自動車（ルノーコリア）', cn:'汽车（雷诺韩国）', hi:'ऑटोमोबाइल (रेनॉल्ट कोरिया)'} },
 ];
