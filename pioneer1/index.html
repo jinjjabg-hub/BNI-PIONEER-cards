@@ -60,7 +60,7 @@ const CONFIG = {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8102e'/%3E%3Cpath d='M9 21 16 10l7 11' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='21' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="poster.webp" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:'Paperlogy';src:url('Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
 @font-face{font-family:'Paperlogy';src:url('Paperlogy-7Bold.woff2') format('woff2');font-weight:700 900;font-display:swap;}
@@ -101,13 +101,12 @@ body{font-family:'Paperlogy','Apple SD Gothic Neo','Noto Sans KR',sans-serif;col
 .btn:disabled{opacity:.55;cursor:not-allowed;}
 
 /* ===== 히어로 ===== */
-.hero{position:relative;min-height:660px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--dark);}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right top;}
-.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,26,38,0) 0%,rgba(28,35,48,.25) 38%,rgba(28,35,48,.93) 80%,var(--dark) 100%);}
-.hero-txt{position:relative;z-index:2;padding:110px 24px 40px;}
+.hero{position:relative;overflow:hidden;background:var(--dark);}
+.hero-bg{display:block;width:100%;height:auto;background:#f2bd72;}
+.hero-txt{position:relative;z-index:2;padding:30px 24px 38px;}
 .hero-label{font-size:11px;letter-spacing:.24em;color:var(--gold-soft);font-weight:700;margin-bottom:14px;}
 .hero-invite{font-size:15px;color:rgba(255,255,255,.88);margin-bottom:6px;}
-.hero-title{font-size:38px;font-weight:900;line-height:1.16;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.45);}
+.hero-title{font-size:32px;font-weight:900;line-height:1.16;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.45);}
 .hero-line{font-size:14.5px;color:rgba(255,255,255,.86);margin-top:14px;}
 .hero-meta{display:grid;gap:10px;margin:22px 0 26px;}
 .hero-meta>div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.55;}
@@ -124,7 +123,7 @@ body{font-family:'Paperlogy','Apple SD Gothic Neo','Noto Sans KR',sans-serif;col
   .hero-meta{animation-delay:1s;}
   .hero-txt .btn{animation-delay:1.1s;}
 }
-@keyframes heroIn{from{opacity:0;transform:scale(1.07);filter:blur(8px);}to{opacity:1;transform:none;filter:none;}}
+@keyframes heroIn{from{opacity:0;transform:scale(1.03);filter:blur(6px);}to{opacity:1;transform:none;filter:none;}}
 @keyframes heroRise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 
 /* ===== 섹션 공통 ===== */
@@ -267,8 +266,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
 <div class="card">
 
   <header class="hero">
-    <img class="hero-bg" src="hero.webp" alt="" width="980" height="1400" fetchpriority="high">
-    <div class="hero-grad"></div>
+    <img class="hero-bg" src="poster.webp" alt="BUSINESS NEXT BUSAN 2027 포스터. 2027년 1월 21일(목) BPEX 부산항국제전시컨벤션센터, 운영시간 13:00–16:00, 등록 12:30부터. 행사 프로그램과 자이언츠·오션·파이오니아 챕터별 신청 QR 코드." width="1125" height="2000" fetchpriority="high">
     <div class="hero-txt">
       <div class="hero-label">BNI BUSAN · INVITATION</div>
       <p class="hero-invite">BNI <span data-chapter></span> 챕터가 대표님을 초대합니다</p>
