@@ -752,6 +752,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     data.append('years', clean($('#years').value));
     data.append('inviter', clean($('#inviter').value));
     data.append('wanted', wantedList().join(', '));
+    ['wanted1', 'wanted2', 'wanted3'].forEach(function (id, i) { data.append('want' + (i + 1), clean($('#' + id).value)); });
     data.append('goals', goalsList().join(', '));
     data.append('goalLine', clean($('#goalLine').value));
     data.append('breakfast', $('#breakfast').checked ? '희망' : '');
