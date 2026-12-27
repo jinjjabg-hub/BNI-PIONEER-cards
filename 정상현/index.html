@@ -110,12 +110,6 @@ nav {
   padding: 4px 12px; border-radius: 20px;
   margin-bottom: 10px; letter-spacing: 1.5px;
 }
-.hero-name {
-  font-size: 34px; font-weight: 700;
-  color: #fff; line-height: 1.15;
-  margin-bottom: 7px; letter-spacing: -0.5px;
-}
-.hero-name [data-lang="ur"] { font-size: 26px; }
 .hero-title { font-size: 13px; color: var(--gold); opacity: 0.95; line-height: 1.5; }
 
 /* ── PROFILE ROW ── */
@@ -346,7 +340,7 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
 
 <!-- NAV -->
 <nav>
-  <div class="nav-brand"><span data-lang="kr" class="active">아메리츠 파이낸셜</span><span data-lang="en">Allmerits Financial</span><span data-lang="hk">Allmerits Financial</span><span data-lang="cn">Allmerits Financial</span></div>
+  <div class="nav-brand"><span data-lang="kr" class="active">Allmerits Financial</span><span data-lang="en">Allmerits Financial</span><span data-lang="hk">Allmerits Financial</span><span data-lang="cn">Allmerits Financial</span></div>
   <div class="lang-btns">
     <button class="lang-btn active" onclick="setLang('kr')">한국어</button>
     <button class="lang-btn" onclick="setLang('en')">EN</button>
@@ -355,12 +349,12 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
   </div>
 </nav>
 
-<!-- HERO : hero.mp4 = 세로 4:5 로고 영상 (한 번 재생 후 로고가 뜬 채로 멈춤)
+<!-- HERO : hero.mp4 = 세로 4:5 로고 영상 (반복 재생)
      hero-last.jpg = 영상이 재생되지 않을 때 보이는 마지막 장면 -->
 <div class="hero">
   <div class="hero-media">
     <img class="hero-img" src="hero-last.jpg" alt="정상현 · ALLMERITS FINANCIAL">
-    <video class="hero-video" src="hero.mp4" poster="hero-first.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hero-video" src="hero.mp4" poster="hero-first.jpg" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-overlay"></div>
   </div>
   <script>
@@ -380,12 +374,6 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
       <span data-lang="en">Asian Marketing Director</span>
       <span data-lang="hk">亞洲市場總監</span>
       <span data-lang="cn">亚洲市场总监</span>
-    </div>
-    <div class="hero-name">
-      <span data-lang="kr" class="active">정 상 현</span>
-      <span data-lang="en">JEONG SANGHYEON</span>
-      <span data-lang="hk">鄭相賢</span>
-      <span data-lang="cn">郑相贤</span>
     </div>
     <div class="hero-title">
       <span data-lang="kr" class="active">아시아 마케팅 디렉터 · 아메리츠 파이낸셜</span>
