@@ -81,10 +81,11 @@ nav {
   margin-top: 54px;
   position: relative;
   width: 100%;
-  aspect-ratio: 3/4;
-  overflow: hidden;
+  background: var(--navy2);
 }
-.hero img.hero-img {
+.hero-media { position: relative; width: 100%; aspect-ratio: 4/5; overflow: hidden; }
+.hero-media .hero-img, .hero-media .hero-video {
+  position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover;
   object-position: center top;
@@ -94,15 +95,12 @@ nav {
   position: absolute; inset:0;
   background: linear-gradient(
     to bottom,
-    rgba(13,27,62,0.1) 0%,
-    rgba(13,27,62,0.15) 40%,
-    rgba(13,27,62,0.75) 75%,
-    rgba(13,27,62,0.95) 100%
+    rgba(18,41,31,0) 94%,
+    rgba(18,41,31,1) 100%
   );
 }
 .hero-content {
-  position: absolute; bottom:0; left:0; right:0; z-index:2;
-  padding: 24px 20px 22px;
+  padding: 14px 20px 22px;
 }
 .hero-badge {
   display: inline-block;
@@ -357,10 +355,25 @@ footer .slogan-footer { font-size: 11px; color: var(--muted-dark); letter-spacin
   </div>
 </nav>
 
-<!-- HERO : hero.png = 세로 3:4 인물 사진 -->
+<!-- HERO : hero.mp4 = 세로 4:5 로고 영상 (한 번 재생 후 로고가 뜬 채로 멈춤)
+     hero-last.jpg = 영상이 재생되지 않을 때 보이는 마지막 장면 -->
 <div class="hero">
-  <img class="hero-img" src="hero.png" alt="정상현">
-  <div class="hero-overlay"></div>
+  <div class="hero-media">
+    <img class="hero-img" src="hero-last.jpg" alt="정상현 · ALLMERITS FINANCIAL">
+    <video class="hero-video" src="hero.mp4" poster="hero-first.jpg" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="hero-overlay"></div>
+  </div>
+  <script>
+  (function () {
+    var v = document.querySelector('.hero-video');
+    function still() { v.style.display = 'none'; }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); still(); return; }
+    v.addEventListener('error', still);
+    v.muted = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') still(); });
+  })();
+  </script>
   <div class="hero-content">
     <div class="hero-badge">
       <span data-lang="kr" class="active">아시아 마케팅 디렉터</span>
