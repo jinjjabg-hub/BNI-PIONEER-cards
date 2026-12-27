@@ -7,7 +7,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>임춘식 | 꽃가람</title>
+<title>임춘식 | 전국 꽃배달·근조·축하화환 · 꽃가람</title>
+<meta name="description" content="근조·축하화환, 꽃다발·꽃바구니, 관엽식물을 전국으로 배달합니다. 화훼 자격 보유자가 직접 만드는 부산 해운대구 꽃가람 임춘식 대표.">
+<link rel="canonical" href="https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/">
 <meta property="og:title" content="임춘식 | 대표 · 꽃가람">
 <meta property="og:description" content="전국 어디든 신속하고 품격 있게 전달되는 전문 화훼 서비스입니다. 축하·감사·위로의 순간, 꽃가람이 마음을 대신 전합니다.">
 <meta property="og:image" content="https://jinjjabg-hub.github.io/BNI-PIONEER-cards/%EC%9E%84%EC%B6%98%EC%8B%9D/og.png">
@@ -15,6 +17,47 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jinjjabg-hub.github.io/BNI-PIONEER-cards/%EC%9E%84%EC%B6%98%EC%8B%9D/">
+<!-- 검색엔진용 정보(JSON-LD). 이름·직함·전화·회사를 바꾸면 여기도 함께 고친다 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/",
+  "url": "https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/",
+  "name": "임춘식 | 전국 꽃배달·근조·축하화환 · 꽃가람",
+  "description": "근조·축하화환, 꽃다발·꽃바구니, 관엽식물을 전국으로 배달합니다. 화훼 자격 보유자가 직접 만드는 부산 해운대구 꽃가람 임춘식 대표.",
+  "inLanguage": ["ko", "en", "ja", "zh"],
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/#person",
+    "name": "임춘식",
+    "alternateName": ["Lim Chun-sik"],
+    "jobTitle": "대표",
+    "image": "https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/profil.png",
+    "url": "https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/",
+    "telephone": "+82-10-7155-0888",
+    "knowsAbout": ["전국 꽃배달", "근조", "축하화환", "꽃다발", "꽃바구니", "관엽식물"],
+    "memberOf": {
+      "@type": "Organization",
+      "@id": "https://bnich.bizmy.net/pioneer/#org",
+      "name": "BNI 파이오니어 챕터",
+      "url": "https://bnich.bizmy.net/pioneer/"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "@id": "https://bnich.bizmy.net/%EC%9E%84%EC%B6%98%EC%8B%9D/#org",
+      "name": "꽃가람",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "반여1동 470-1",
+        "addressLocality": "해운대구",
+        "addressRegion": "부산광역시",
+        "addressCountry": "KR"
+      }
+    }
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- 언어팩에 따라 폰트 추가: references/languages.md 참고 -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -917,7 +960,8 @@ function shareQR() { window.open('qr.png', '_blank'); closeShare(); }
 <script>
 (function(){
   var LOG_URL = "https://script.google.com/macros/s/AKfycbz5VDYuWaAQiE9jxZ9r4dew_DgOyMuB_lj1P0K9YCtY1APweG-iKg7T5IZHqylLojbE/exec";
-  var SLUG = document.title;
+  /* 통계 이름표. 페이지 제목을 바꿔도 이 값은 그대로 둔다(바꾸면 조회·저장 수가 처음부터 다시 쌓인다) */
+  var SLUG = '임춘식 | 꽃가람';
   function dicaLog(type){
     try { fetch(LOG_URL + "?slug=" + encodeURIComponent(SLUG) + "&event=" + type, {mode:"no-cors"}); } catch(e){}
   }

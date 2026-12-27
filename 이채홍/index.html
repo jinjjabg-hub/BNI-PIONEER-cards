@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0a0a0a">
-<title>이채홍 | 검인 법무사사무소 대표</title>
+<title>이채홍 | 부산 형사·민사·회생파산 법무사 · 검인 법무사사무소</title>
+<meta name="description" content="검찰 수사관 25년 경력의 이채홍 법무사가 고소장 작성, 채권 회수, 개인회생·파산을 상담합니다. 부산 연제구 검인 법무사사무소.">
+<link rel="canonical" href="https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/">
 <meta property="og:title" content="이채홍 | 대표 법무사 · 검인 법무사사무소">
 <meta property="og:description" content="정확한 상담은 고민 해결의 시작 · 형사·민사·회생파산 전문 법무사">
 <meta property="og:image" content="./og.png">
@@ -12,6 +14,49 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jinjjabg-hub.github.io/BNI-PIONEER-cards/이채홍/">
+<!-- 검색엔진용 정보(JSON-LD). 이름·직함·전화·회사를 바꾸면 여기도 함께 고친다 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/",
+  "url": "https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/",
+  "name": "이채홍 | 부산 형사·민사·회생파산 법무사 · 검인 법무사사무소",
+  "description": "검찰 수사관 25년 경력의 이채홍 법무사가 고소장 작성, 채권 회수, 개인회생·파산을 상담합니다. 부산 연제구 검인 법무사사무소.",
+  "inLanguage": ["ko", "en", "ja", "zh"],
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/#person",
+    "name": "이채홍",
+    "alternateName": ["Lee Chae Hong", "李彩洪"],
+    "jobTitle": "대표 법무사",
+    "image": "https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/profil.png",
+    "url": "https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/",
+    "telephone": "+82-10-5486-0273",
+    "knowsAbout": ["고소장", "민사소송", "채권 확보", "개인회생", "파산"],
+    "memberOf": {
+      "@type": "Organization",
+      "@id": "https://bnich.bizmy.net/pioneer/#org",
+      "name": "BNI 파이오니어 챕터",
+      "url": "https://bnich.bizmy.net/pioneer/"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "@id": "https://bnich.bizmy.net/%EC%9D%B4%EC%B1%84%ED%99%8D/#org",
+      "name": "검인 법무사사무소",
+      "alternateName": "법률통합서비스 검인 법무사사무소",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "월드컵대로145번길 48, 2층",
+        "addressLocality": "연제구",
+        "addressRegion": "부산광역시",
+        "addressCountry": "KR"
+      },
+      "sameAs": ["https://blog.naver.com/law_gumin"]
+    }
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -439,7 +484,7 @@ function setLang(lang) {
 }
 function shareCard() {
   if (navigator.share) {
-    navigator.share({ title: document.title, text: document.querySelector('meta[property="og:description"]')?.content || '', url: window.location.href });
+    navigator.share({ title: '이채홍 | 검인 법무사사무소 대표', text: document.querySelector('meta[property="og:description"]')?.content || '', url: window.location.href });
   } else {
     navigator.clipboard.writeText(window.location.href).then(() => alert(dicaT('링크가 복사되었습니다!')));
   }
@@ -457,7 +502,8 @@ setLang('kr');
 <script>
 (function(){
   var LOG_URL = "https://script.google.com/macros/s/AKfycbz5VDYuWaAQiE9jxZ9r4dew_DgOyMuB_lj1P0K9YCtY1APweG-iKg7T5IZHqylLojbE/exec";
-  var SLUG = document.title;
+  /* 통계 이름표. 페이지 제목을 바꿔도 이 값은 그대로 둔다(바꾸면 조회·저장 수가 처음부터 다시 쌓인다) */
+  var SLUG = '이채홍 | 검인 법무사사무소 대표';
   function dicaLog(type){
     try { fetch(LOG_URL + "?slug=" + encodeURIComponent(SLUG) + "&event=" + type, {mode:"no-cors"}); } catch(e){}
   }
