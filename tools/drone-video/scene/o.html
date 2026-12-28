@@ -3,9 +3,9 @@
 import * as T from './three.module.js';
 const c=document.getElementById('c'),g=c.getContext('2d');const RED='#E0202E',NAVY='#0B1A30';
 await Promise.all([document.fonts.load('400 30px P','가'),document.fonts.load('700 30px P','가')]);
-const j=u=>fetch(u).then(r=>r.json());const [P,C,WJ]=await Promise.all(['path.json','cam.json','water.json'].map(j));
+const j=u=>fetch(u).then(r=>r.json());const [P,C,WJ,OPT]=await Promise.all(['path.json','cam.json','water.json','opt.json'].map(j));const LIST=OPT.list;
 const img=async u=>createImageBitmap(await(await fetch(u)).blob());const wat=await img('water.png'),qr=await img('qr.png');
-const F=30,NI=C.intro.length,X=24,NM=C.main.length;const EX=180,FS=Math.round((P.JE+9.5)*30),NT=NM+EX;const bg=i=>i<=FS?i:FS+(i-FS)*(NM-1-FS)/(NT-1-FS);window.total=NI-X+NT;
+const F=30,NI=C.intro.length,X=24,NM=C.main.length;const FS=Math.round((P.JE+9.5)*30),NT=LIST?NM+180:Math.round((P.JE+17)*30),TE=LIST?19.3:9.6;const bg=i=>!LIST||i<=FS?i:FS+(i-FS)*(NM-1-FS)/(NT-1-FS);window.total=NI-X+NT;
 const cam=new T.PerspectiveCamera(40,16/9,15,130000);cam.rotation.order='YXZ';
 const setCam=i=>{const u=Math.floor(i),w=i-u,A=C.main[u],B=C.main[Math.min(u+1,NM-1)],a=A.map((v,k)=>v+(B[k]-v)*w);cam.position.set(a[0],a[1],a[2]);cam.rotation.set(a[4],-a[3],a[5]);cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert()};
 const V=new T.Vector3();const pj=(x,y,z)=>{V.set(x,y,z).applyMatrix4(cam.matrixWorldInverse);const d=-V.z;if(d<20)return null;V.applyMatrix4(cam.projectionMatrix);return[(V.x+1)*960,(1-V.y)*540,d]};
@@ -48,10 +48,10 @@ function overlay(n){const ti=n/F;if(n<NI){const a=win(ti,.7,6.7,.9,.7);if(a>0){g
   L.forEach((s,k)=>{const pr=sm((f-3.0-k*.11)/1.5);const e=[s.e,s.g+60,-s.nn],D=Math.hypot(e[0]-c0[0],e[2]-c0[2]);g.save();g.globalAlpha=A*dim;if(pr>0){g.beginPath();let on=false;for(let m=0;m<=48*pr;m++){const u=m/48,p=pj(c0[0]+(e[0]-c0[0])*u,c0[1]+(e[1]-c0[1])*u+D*.20*4*u*(1-u),c0[2]+(e[2]-c0[2])*u);if(!p){on=false;continue}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true}g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=2.6;g.shadowColor='rgba(180,10,30,.9)';g.shadowBlur=8;g.stroke()}
    const p=pj(...e);if(p){g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=6;g.beginPath();g.arc(p[0],p[1],8+3*pr,0,7);g.fillStyle=pr>.98?RED:'#fff';g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke()}g.restore()});
   const p=pj(...c0);if(p){g.save();g.globalAlpha=A*dim;g.beginPath();g.arc(p[0],p[1],15,0,7);g.fillStyle=RED;g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();g.restore()}
-  const h=win(f,3.4,8.9,.8,.6);if(h>0){g.save();g.globalAlpha=h;const q=g.createLinearGradient(0,0,0,430);q.addColorStop(0,'rgba(7,17,33,.72)');q.addColorStop(1,'rgba(7,17,33,0)');g.fillStyle=q;g.fillRect(0,0,1920,430);txt(`${nAll}명의 전문가, 하나의 네트워크`,960,190,700,96,'#fff','center');txt('필요한 전문가를 믿을 수 있는 소개로 연결합니다',960,262,400,42,'#fff','center');g.restore()}
-  const d=sm((f-9)/.8);if(d>0){g.fillStyle=`rgba(7,17,33,${.72*d+.10*sm((f-18.8)/.6)})`;g.fillRect(0,0,1920,1080)}
-  const l=win(f,9.3,19.0,.7,.5);if(l>0){g.save();g.globalAlpha=l;txt('함께하는 파이오니어 멤버',160,190,700,64);const R=Math.ceil(others.length/2);others.forEach((m,k)=>{const x=160+(k>=R?860:0),y=300+(k%R)*96;const a=sm((f-9.6-(k%R)*.07-(k>=R?.15:0))/.5);g.globalAlpha=l*a;txt(m.name,x,y,400,36,'rgba(255,255,255,.88)');txt(m.job.kr,x+130,y,700,fit(m.job.kr,700,42,680))});g.restore()}
-  const z=sm((f-19.3)/.7);if(z>0){g.save();g.globalAlpha=z;rr(260,330,420,420,24);g.fillStyle='#fff';g.fill();g.drawImage(qr,285,355,370,370);txt('BNI 파이오니어 챕터',770,430,700,92);txt('매주 수요일 아침 6시 30분',774,528,400,46);txt('부산 남구 전포대로 133, 아바니센트럴부산 3층',774,596,400,40,'rgba(255,255,255,.92)');txt('bnich.bizmy.net/pioneer',774,716,700,46);g.restore()}
+  const h=win(f,3.4,8.9,.8,.6);if(h>0){g.save();g.globalAlpha=h;const q=g.createLinearGradient(0,0,0,430);q.addColorStop(0,'rgba(7,17,33,.72)');q.addColorStop(1,'rgba(7,17,33,0)');g.fillStyle=q;g.fillRect(0,0,1920,430);txt(LIST?`${nAll}명의 전문가, 하나의 네트워크`:'파이오니어 전문가, 하나의 네트워크',960,190,700,96,'#fff','center');txt('필요한 전문가를 믿을 수 있는 소개로 연결합니다',960,262,400,42,'#fff','center');g.restore()}
+  const d=sm((f-9)/.8);if(d>0){g.fillStyle=`rgba(7,17,33,${.72*d+.10*sm((f-TE+.5)/.6)})`;g.fillRect(0,0,1920,1080)}
+  const l=LIST?win(f,9.3,19.0,.7,.5):0;if(l>0){g.save();g.globalAlpha=l;txt('함께하는 파이오니어 멤버',160,190,700,64);const R=Math.ceil(others.length/2);others.forEach((m,k)=>{const x=160+(k>=R?860:0),y=300+(k%R)*96;const a=sm((f-9.6-(k%R)*.07-(k>=R?.15:0))/.5);g.globalAlpha=l*a;txt(m.name,x,y,400,36,'rgba(255,255,255,.88)');txt(m.job.kr,x+130,y,700,fit(m.job.kr,700,42,680))});g.restore()}
+  const z=sm((f-TE)/.7);if(z>0){g.save();g.globalAlpha=z;rr(260,330,420,420,24);g.fillStyle='#fff';g.fill();g.drawImage(qr,285,355,370,370);txt('BNI 파이오니어 챕터',770,430,700,92);txt('매주 수요일 아침 6시 30분',774,528,400,46);txt('부산 남구 전포대로 133, 아바니센트럴부산 3층',774,596,400,40,'rgba(255,255,255,.92)');txt('bnich.bizmy.net/pioneer',774,716,700,46);g.restore()}
   const b=sm((t-(NT-1)/F+.7)/.65);if(b>0){g.fillStyle=`rgba(0,0,0,${b})`;g.fillRect(0,0,1920,1080)}
  }cred()}
 const src=(q,i)=>img(`/frames/${q}_${String(i).padStart(5,'0')}.jpg`);

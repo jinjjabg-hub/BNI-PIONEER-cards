@@ -15,6 +15,9 @@
 
 새 장소는 `work/path.py`의 방문 순서(`sites`)에도 넣어야 합니다. 고친 뒤 Claude Code에 "drone-video 영상 다시 만들어줘"라고 하면 됩니다.
 
+## 주소 없는 멤버 명단 넣기/빼기
+`scene/opt.json`의 `list`를 `true`로 하면 마지막에 주소 없는 멤버 명단이 나오고, `false`(현재)면 주소가 있는 멤버만 나옵니다.
+
 ## 실행 순서 (`work/` 폴더에서)
 준비: Python(numpy, scipy, shapely, pyarrow, opencv-python, mapbox-earcut, requests), Node + Playwright, ffmpeg.
 `scene/`에 three.js(`three.module.js`, `three.core.js`), `fonts/Paperlogy-4Regular.woff2`→`p4.woff2`, `fonts/Paperlogy-7Bold.woff2`→`p7.woff2`, `pioneer/qr.png`, `pioneer/members.js`를 복사하고 `data/`, `frames/`, `comp/`, `test/` 폴더를 만듭니다.

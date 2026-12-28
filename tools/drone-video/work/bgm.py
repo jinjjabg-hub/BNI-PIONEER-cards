@@ -1,6 +1,6 @@
 import numpy as np, json, wave
 R=48000;P=json.load(open('../scene/path.json'));C=json.load(open('../scene/cam.json'))
-off=(len(C['intro'])-24)/30;D=(len(C['intro'])-24+len(C['main'])+180)/30;N=int(D*R);rng=np.random.default_rng(3)
+off=(len(C['intro'])-24)/30;LIST=json.load(open('../scene/opt.json'))['list'];D=(len(C['intro'])-24+(len(C['main'])+180 if LIST else round((P['JE']+17)*30)))/30;N=int(D*R);rng=np.random.default_rng(3)
 L=np.zeros(N+R*8);Rr=np.zeros(N+R*8);S=np.zeros(N+R*8) # S reverb send
 hz=lambda m:440*2**((m-69)/12)
 def add(x,t,pan=0,send=.3,g=1):
