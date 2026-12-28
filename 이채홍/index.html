@@ -510,7 +510,7 @@ setLang('kr');
   dicaLog('view');
 
   document.addEventListener('DOMContentLoaded', function(){
-    var saveBtn = document.querySelector('.btn-primary');
+    var saveBtn = document.querySelector('.btn[onclick^="saveContact"]');
     var cardBtn = document.querySelector('.btn-secondary');
     if (saveBtn) saveBtn.addEventListener('click', function(){ dicaLog('save_vcard'); });
     // 카드북 저장은 누른 순간이 아니라 실제로 저장에 성공했을 때만 센다
