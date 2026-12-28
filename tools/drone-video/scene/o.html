@@ -1,0 +1,61 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:P;src:url(p4.woff2);font-weight:400}@font-face{font-family:P;src:url(p7.woff2);font-weight:700}</style><canvas id=c width=1920 height=1080></canvas><script src=members.js></script>
+<script type=module>
+import * as T from './three.module.js';
+const c=document.getElementById('c'),g=c.getContext('2d');const RED='#E0202E',NAVY='#0B1A30';
+await Promise.all([document.fonts.load('400 30px P','가'),document.fonts.load('700 30px P','가')]);
+const j=u=>fetch(u).then(r=>r.json());const [P,C,WJ]=await Promise.all(['path.json','cam.json','water.json'].map(j));
+const img=async u=>createImageBitmap(await(await fetch(u)).blob());const wat=await img('water.png'),qr=await img('qr.png');
+const F=30,NI=C.intro.length,X=24,NM=C.main.length;const EX=180,FS=Math.round((P.JE+9.5)*30),NT=NM+EX;const bg=i=>i<=FS?i:FS+(i-FS)*(NM-1-FS)/(NT-1-FS);window.total=NI-X+NT;
+const cam=new T.PerspectiveCamera(40,16/9,15,130000);cam.rotation.order='YXZ';
+const setCam=i=>{const u=Math.floor(i),w=i-u,A=C.main[u],B=C.main[Math.min(u+1,NM-1)],a=A.map((v,k)=>v+(B[k]-v)*w);cam.position.set(a[0],a[1],a[2]);cam.rotation.set(a[4],-a[3],a[5]);cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert()};
+const V=new T.Vector3();const pj=(x,y,z)=>{V.set(x,y,z).applyMatrix4(cam.matrixWorldInverse);const d=-V.z;if(d<20)return null;V.applyMatrix4(cam.projectionMatrix);return[(V.x+1)*960,(1-V.y)*540,d]};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},win=(t,a,b,i=.5,o=.45)=>sm((t-a)/i)*sm((b-t)/o);
+const st=Object.fromEntries(P.stops.map(s=>[s.n,s]));
+const font=(w,s)=>g.font=`${w} ${s}px P`;
+const txt=(s,x,y,w,z,col='#fff',al='left',sh=.55)=>{font(w,z);g.textAlign=al;g.textBaseline='alphabetic';g.fillStyle=col;g.shadowColor=`rgba(4,12,26,${sh})`;g.shadowBlur=z*.35;g.shadowOffsetY=2;g.fillText(s,x,y);g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0};
+const fit=(s,w,z,mx)=>{font(w,z);const m=g.measureText(s).width;return m>mx?Math.floor(z*mx/m):z};
+const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+// ---- minimap
+const mm=document.createElement('canvas');mm.width=wat.width/2;mm.height=wat.height/2;{const q=mm.getContext('2d',{willReadFrequently:true});q.drawImage(wat,0,0,mm.width,mm.height);const d=q.getImageData(0,0,mm.width,mm.height);for(let i=0;i<d.data.length;i+=4){const w=d.data[i]/255;d.data[i]=24+w*42;d.data[i+1]=38+w*76;d.data[i+2]=60+w*106;d.data[i+3]=225}q.putImageData(d,0,0)}
+const MW=372,MH=250,MX=1920-48-MW,MY=48;const cards=P.cards;
+const region=t=>{let s=cards[0].name;for(let i=0;i<cards.length;i++){const a=i?(cards[i-1].t1+cards[i].t0)/2:-9;if(t>=a)s=cards[i].name}const a=st[s].addr.split(' ');return /시$/.test(a[0])?a[0]+(/구$/.test(a[1])?' '+a[1]:''):'부산 '+a[0]};
+function map(t,i,al){if(al<=0)return;g.save();g.globalAlpha=al;const z=sm((t-15.5)/3.5);const cx=-14200+z*(14200+850),cz=-6300+z*1200,wd=57000+z*(30500-57000);const k=MW/wd;
+ rr(MX,MY,MW,MH+56,14);g.fillStyle='rgba(11,26,48,.92)';g.fill();g.save();rr(MX,MY,MW,MH,[14,14,0,0]);g.clip();g.fillStyle='rgba(24,38,60,.88)';g.fillRect(MX,MY,MW,MH);const px=x=>MX+MW/2+(x-cx)*k,py=y=>MY+MH/2+(y-cz)*k;g.drawImage(mm,px(WJ.x),py(WJ.z),WJ.sx*k,WJ.sz*k);
+ const li=(a,b,col,w)=>{g.beginPath();for(let n=a;n<=b;n+=6)g.lineTo(px(C.main[n][0]),py(C.main[n][2]));g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.stroke()};const e=Math.round(P.JE*F);li(0,e,'rgba(255,255,255,.28)',2);li(0,Math.min(i,e),'rgba(255,255,255,.95)',2.6);
+ for(const q of cards){const s=st[q.name];g.beginPath();g.arc(px(s.e),py(-s.nn),t>=q.t0-.4?5:3.6,0,7);g.fillStyle=t>=q.t0-.4?RED:'rgba(255,255,255,.75)';g.fill();if(t>=q.t0-.4){g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke()}}
+ const a=C.main[i];g.translate(px(a[0]),py(a[2]));g.rotate(a[3]+.152);g.beginPath();g.moveTo(0,-13);g.lineTo(9,9);g.lineTo(0,4);g.lineTo(-9,9);g.closePath();g.fillStyle='#fff';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=6;g.fill();g.restore();
+ rr(MX,MY,MW,MH+56,14);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;g.stroke();txt(region(t),MX+MW/2,MY+MH+39,700,31,'#fff','center',0);g.restore()}
+// ---- pin + card
+function pin(s,al,label){const base=pj(s.e,s.g+(s.x?s.h:2),-s.nn),top=pj(s.e,s.g+Math.max(s.top,s.h)+58,-s.nn);if(!base||!top)return;g.save();g.globalAlpha=al;const y1=Math.max(top[1],120);g.strokeStyle='#fff';g.lineWidth=4;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=6;g.beginPath();g.moveTo(base[0],base[1]);g.lineTo(top[0],y1);g.stroke();g.beginPath();g.arc(base[0],base[1],9,0,7);g.fillStyle=RED;g.fill();g.lineWidth=3.5;g.stroke();
+ font(700,30);const w=g.measureText(label).width+44;let x=cl(top[0],w/2+40,MX-w/2-24);rr(x-w/2,y1-56,w,56,28);g.fillStyle=RED;g.fill();g.shadowColor='transparent';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(label,x,y1-27);g.restore()}
+function card(s,al,dx){if(al<=0)return;g.save();g.globalAlpha=al;const x=110+dx,ch=s.n=='챕터';const J=fit(s.job,700,88,860);let y=1080-96-(s.lines.length*50);
+ g.fillStyle=RED;g.beginPath();g.arc(x+11,y-222,10,0,7);g.fill();txt(s.addr,x+36,y-211,400,32,'rgba(255,255,255,.95)');
+ txt(s.job,x-4,y-105,700,J);const a=ch?s.co:s.co;txt(a,x,y-38,700,42);if(!ch){font(700,42);const w=g.measureText(a).width;txt(`${s.n} ${s.title}`,x+w+22,y-38,400,42)}
+ s.lines.forEach((l,i)=>txt(l,x,y+26+i*50,400,36,'rgba(255,255,255,.94)'));g.restore()}
+const scrim=al=>{if(al<=0)return;g.save();g.globalAlpha=al;let q=g.createLinearGradient(0,0,1130,0);q.addColorStop(0,'rgba(7,17,33,.84)');q.addColorStop(.55,'rgba(7,17,33,.58)');q.addColorStop(1,'rgba(7,17,33,0)');g.globalCompositeOperation='source-over';
+ const o=scrim.c||(scrim.c=(()=>{const c=document.createElement('canvas');c.width=1130;c.height=640;const k=c.getContext('2d');k.fillStyle=q;k.fillRect(0,0,1130,640);k.globalCompositeOperation='destination-in';const v=k.createLinearGradient(0,0,0,640);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.38,'rgba(0,0,0,1)');k.fillStyle=v;k.fillRect(0,0,1130,640);return c})());g.drawImage(o,0,440);g.restore()};
+const cred=()=>{const s='위성사진 Esri, Maxar, Earthstar Geographics · 지도 © OpenStreetMap contributors, Overture Maps Foundation';font(400,17);const w=g.measureText(s).width;g.fillStyle='rgba(7,17,33,.6)';g.fillRect(1920-w-28,1048,w+28,32);txt(s,1906,1070,400,17,'rgba(255,255,255,.9)','right',0)};
+const others=window.PIONEER_MEMBERS.filter(m=>!st[m.name]);window.others=others.map(m=>m.name);const nAll=window.PIONEER_MEMBERS.length;
+function overlay(n){const ti=n/F;if(n<NI){const a=win(ti,.7,6.7,.9,.7);if(a>0){g.save();g.globalAlpha=a;const u=(1-sm((ti-.7)/1.2))*24;txt('BNI 파이오니어 챕터',112,150+u,700,42);txt('하늘에서 만나는',106,272+u,700,112);txt('부산의 전문가들',106,404+u,700,112);g.restore()}}
+ const i=n-(NI-X);if(i<0){cred();return}const t=i/F;setCam(bg(i));const f=t-P.JE;
+ const act=cards.map((q,k)=>{const p=cards[k-1],x=cards[k+1];const jn=p&&Math.abs(p.t1-q.t0)<.01,jx=x&&Math.abs(x.t0-q.t1)<.01;const a=jn?q.t0+.12:q.t0-.65,b=jx?q.t1+.08:q.t1+.55;return{s:st[q.name],a:win(t,a,b,.45,jx?.25:.4),t:t-a,jn}});
+ scrim(cl(Math.max(...act.map(q=>q.a),0)*1.0));
+ if(f<1.5)for(const s of P.stops){if(act.some(q=>q.a>.01&&q.s.e==s.e))continue;const p=pj(s.e,s.g+Math.max(s.top,s.h)+35,-s.nn),b=pj(s.e,s.g+s.h,-s.nn);if(!p||!b||p[2]>7000||p[2]<350)continue;const o=.85*sm((7000-p[2])/2000)*sm((p[2]-350)/300);g.save();g.globalAlpha=o;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(p[0],p[1]);g.stroke();g.beginPath();g.arc(p[0],p[1],7,0,7);g.fillStyle='#fff';g.fill();g.restore()}
+ for(const q of act)if(q.a>.01){pin(q.s,q.a,q.s.n=='챕터'?'파이오니어 모임 장소':q.s.co);card(q.s,q.a,(1-sm(q.t/.6))*-26)}
+ map(t,Math.min(i,NM-1),win(t,.6,P.JE+1.4,.8,.8));
+ if(t>.5&&f<1.5){g.save();g.globalAlpha=win(t,.6,P.JE+1.4,.8,.8);font(700,30);const w=g.measureText('BNI 파이오니어 챕터').width;rr(110,48,w+44,56,12);g.fillStyle='rgba(11,26,48,.86)';g.fill();txt('BNI 파이오니어 챕터',132,87,700,30,'#fff','left',0);g.restore()}
+ if(f>1.6){const A=sm((f-1.6)/1);const ch=st['챕터'];const c0=[ch.e,ch.g+60,-ch.nn];const L=P.stops.filter(s=>s.n!='챕터');const dim=1-.75*sm((f-9)/.8);
+  L.forEach((s,k)=>{const pr=sm((f-3.0-k*.11)/1.5);const e=[s.e,s.g+60,-s.nn],D=Math.hypot(e[0]-c0[0],e[2]-c0[2]);g.save();g.globalAlpha=A*dim;if(pr>0){g.beginPath();let on=false;for(let m=0;m<=48*pr;m++){const u=m/48,p=pj(c0[0]+(e[0]-c0[0])*u,c0[1]+(e[1]-c0[1])*u+D*.20*4*u*(1-u),c0[2]+(e[2]-c0[2])*u);if(!p){on=false;continue}on?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);on=true}g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=2.6;g.shadowColor='rgba(180,10,30,.9)';g.shadowBlur=8;g.stroke()}
+   const p=pj(...e);if(p){g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=6;g.beginPath();g.arc(p[0],p[1],8+3*pr,0,7);g.fillStyle=pr>.98?RED:'#fff';g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke()}g.restore()});
+  const p=pj(...c0);if(p){g.save();g.globalAlpha=A*dim;g.beginPath();g.arc(p[0],p[1],15,0,7);g.fillStyle=RED;g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();g.restore()}
+  const h=win(f,3.4,8.9,.8,.6);if(h>0){g.save();g.globalAlpha=h;const q=g.createLinearGradient(0,0,0,430);q.addColorStop(0,'rgba(7,17,33,.72)');q.addColorStop(1,'rgba(7,17,33,0)');g.fillStyle=q;g.fillRect(0,0,1920,430);txt(`${nAll}명의 전문가, 하나의 네트워크`,960,190,700,96,'#fff','center');txt('필요한 전문가를 믿을 수 있는 소개로 연결합니다',960,262,400,42,'#fff','center');g.restore()}
+  const d=sm((f-9)/.8);if(d>0){g.fillStyle=`rgba(7,17,33,${.72*d+.10*sm((f-18.8)/.6)})`;g.fillRect(0,0,1920,1080)}
+  const l=win(f,9.3,19.0,.7,.5);if(l>0){g.save();g.globalAlpha=l;txt('함께하는 파이오니어 멤버',160,190,700,64);const R=Math.ceil(others.length/2);others.forEach((m,k)=>{const x=160+(k>=R?860:0),y=300+(k%R)*96;const a=sm((f-9.6-(k%R)*.07-(k>=R?.15:0))/.5);g.globalAlpha=l*a;txt(m.name,x,y,400,36,'rgba(255,255,255,.88)');txt(m.job.kr,x+130,y,700,fit(m.job.kr,700,42,680))});g.restore()}
+  const z=sm((f-19.3)/.7);if(z>0){g.save();g.globalAlpha=z;rr(260,330,420,420,24);g.fillStyle='#fff';g.fill();g.drawImage(qr,285,355,370,370);txt('BNI 파이오니어 챕터',770,430,700,92);txt('매주 수요일 아침 6시 30분',774,528,400,46);txt('부산 남구 전포대로 133, 아바니센트럴부산 3층',774,596,400,40,'rgba(255,255,255,.92)');txt('bnich.bizmy.net/pioneer',774,716,700,46);g.restore()}
+  const b=sm((t-(NT-1)/F+.7)/.65);if(b>0){g.fillStyle=`rgba(0,0,0,${b})`;g.fillRect(0,0,1920,1080)}
+ }cred()}
+const src=(q,i)=>img(`/frames/${q}_${String(i).padStart(5,'0')}.jpg`);
+window.comp=async(n,q=.95)=>{g.globalAlpha=1;const i=n-(NI-X);if(n<NI){const a=await src('intro',n);g.drawImage(a,0,0);a.close()}if(i>=0){const u=bg(i),v=Math.floor(u),w=u-v;const a=await src('main',v);g.globalAlpha=n<NI?sm((i+1)/X):1;g.drawImage(a,0,0);a.close();if(w>.02&&v<NM-1){const b=await src('main',v+1);g.globalAlpha=w;g.drawImage(b,0,0);b.close()}g.globalAlpha=1}
+ if(n<14){g.fillStyle=`rgba(0,0,0,${1-n/14})`;g.fillRect(0,0,1920,1080)}overlay(n);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));await fetch(`/save/out_${String(n).padStart(5,'0')}.jpg`,{method:'POST',body:b})};
+window.ready=true;
+</script>

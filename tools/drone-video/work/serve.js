@@ -1,0 +1,4 @@
+const http=require('http'),fs=require('fs'),p=require('path');const root=p.resolve(__dirname,'../scene'),out=p.resolve(__dirname,process.argv[3]||'../frames');fs.mkdirSync(out,{recursive:true});
+const mt={'.html':'text/html','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
+http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);if(q.method=='POST'&&u.startsWith('/save/')){const f=p.join(out,p.basename(u));const w=fs.createWriteStream(f+'.tmp');q.pipe(w);w.on('finish',()=>{fs.renameSync(f+'.tmp',f);r.end('ok')});return}
+ let f=p.join(u.startsWith('/frames/')?p.dirname(out):root,u);fs.readFile(f,(e,d)=>{if(e){r.statusCode=404;return r.end()}r.setHeader('content-type',mt[p.extname(f)]||'application/octet-stream');r.end(d)})}).listen(+process.argv[2]);
