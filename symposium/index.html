@@ -371,6 +371,12 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
           <p class="err" id="e-inviter" role="alert" hidden></p>
         </div>
 
+        <div class="field" id="g-inviterChapter">
+          <label for="inviterChapter">초대해 주신 분의 챕터 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="inviterChapter" name="inviterChapter" required aria-required="true" autocomplete="off" enterkeyhint="next" maxlength="30" placeholder="예) 파이오니어">
+          <p class="err" id="e-inviterChapter" role="alert" hidden></p>
+        </div>
+
         <fieldset class="field" id="g-wanted" aria-describedby="h-wanted">
           <legend>소개받고 싶은 업종 <span class="req" aria-hidden="true">*</span> <span class="opt">(3개를 적어 주세요)</span></legend>
           <div class="wanted-grid">
@@ -669,7 +675,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     if (!g || !e) return;
     e.hidden = true; e.textContent = ''; g.classList.remove('invalid');
   }
-  ['name', 'phone', 'company', 'industry', 'inviter'].forEach(function (k) {
+  ['name', 'phone', 'company', 'industry', 'inviter', 'inviterChapter'].forEach(function (k) {
     $('#' + k).addEventListener('input', function () { clearErr(k); this.removeAttribute('aria-invalid'); });
   });
   ['wanted1', 'wanted2', 'wanted3'].forEach(function (id) { $('#' + id).addEventListener('input', function () { clearErr('wanted'); $('#wanted1').removeAttribute('aria-invalid'); }); });
@@ -687,6 +693,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     if (!clean($('#company').value)) errs.push(['company', 'company', '회사명을 적어 주세요.']);
     if (!clean($('#industry').value)) errs.push(['industry', 'industry', '주력 사업·서비스를 적어 주세요.']);
     if (!clean($('#inviter').value)) errs.push(['inviter', 'inviter', '초대해 주신 분 성함을 적어 주세요.']);
+    if (!clean($('#inviterChapter').value)) errs.push(['inviterChapter', 'inviterChapter', '초대해 주신 분의 챕터를 적어 주세요.']);
     if (!wantedList().length) errs.push(['wanted', 'wanted1', '소개받고 싶은 업종을 1개 이상 적어 주세요.']);
     if (!$('#agree').checked) errs.push(['agree', 'agree', '개인정보 수집·이용에 동의해 주세요.']);
     return errs;
@@ -730,7 +737,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     ev.preventDefault();
     if (submitting) return;
     $('#fail').hidden = true;
-    ['name', 'phone', 'company', 'industry', 'inviter', 'wanted', 'agree'].forEach(clearErr);
+    ['name', 'phone', 'company', 'industry', 'inviter', 'inviterChapter', 'wanted', 'agree'].forEach(clearErr);
     var errs = validate();
     if (errs.length) {
       errs.forEach(function (e) { setErr(e[0], e[2]); var el = $('#' + e[1]); if (el) el.setAttribute('aria-invalid', 'true'); });
@@ -749,7 +756,10 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     data.append('company', clean($('#company').value));
     data.append('industry', clean($('#industry').value));
     data.append('years', clean($('#years').value));
-    data.append('inviter', clean($('#inviter').value));
+    /* 초대자 챕터는 기존 '초대자' 칸에 함께 적고(예: 홍길동 (파이오니어)), 따로도 보냅니다 */
+    var invCh = clean($('#inviterChapter').value).replace(/\s*챕터$/, '');
+    data.append('inviter', clean($('#inviter').value) + (invCh ? ' (' + invCh + ')' : ''));
+    data.append('inviterChapter', invCh);
     data.append('wanted', wantedList().join(', '));
     ['wanted1', 'wanted2', 'wanted3'].forEach(function (id, i) { data.append('want' + (i + 1), clean($('#' + id).value)); });
     data.append('goals', goalsList().join(', '));
