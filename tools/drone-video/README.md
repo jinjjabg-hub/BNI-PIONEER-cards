@@ -23,7 +23,8 @@
 2. 장면 만들기: `floors.py` → `prep_t.py` → `prep_b.py` → `water.py` → `path.py`
 3. 화면 뽑기: `node serve.js 8802 ../frames`를 켜 두고 `node render.js 8802 0 1 ../frames`
 4. 자막 합성: `node serve.js 8803 ../comp`를 켜 두고 `node follow.js 8803 0 1`
-5. 음악과 합치기: `bgm.py` → ffmpeg로 `comp/out_%05d.jpg`(30fps)와 `scene/bgm.wav` 결합
+5. 인코딩: `bash enc.sh 0 600 1200 …` (600프레임씩 `seg/`에 1080p·720p 조각 생성)
+6. 음악과 합치기: `bgm.py` → ffmpeg concat으로 `seg/` 조각을 잇고 `work/bgm.wav`를 결합
 
 `roads.py`는 도로명주소를 지도 좌표로 추정할 때 쓰는 보조 도구입니다.
 
