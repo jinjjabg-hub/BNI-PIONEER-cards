@@ -122,6 +122,16 @@ nav {
 }
 .lang-btn.active { background: #FFFFFF; color: #141414; border-color: #FFFFFF; }
 
+
+/* ── BGM 버튼 ── */
+.bgm-btn { position: fixed; right: 14px; bottom: 16px; z-index: 150; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: rgba(20,20,20,0.92); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.35); padding:0; }
+.bgm-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.bgm-btn .ic-off { display: none; }
+.bgm-btn.off .ic-on { display: none; }
+.bgm-btn.off .ic-off { display: block; }
+.bgm-btn.on { background: #C62020; border-color: #C62020; }
+@media (min-width: 481px) { .bgm-btn { right: calc(50% - 226px); } }
+
 /* ── HERO ── */
 .hero { margin-top: 54px; width: 100%; }
 .hero img.hero-img { width: 100%; height: auto; display: block; }
@@ -1449,6 +1459,35 @@ async function activateMandu() {
     const res = await firebase.auth().getRedirectResult();
     if (res && res.user) await _manduFinishActivate(res.user);
   } catch (e) { console.error(e); }
+})();
+</script>
+<button class="bgm-btn off" id="bgmBtn" type="button" aria-label="배경음악 / Music" onclick="bgmToggle()">
+  <svg class="ic-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z"/></svg>
+</button>
+<script>
+(function(){
+  var list=['bgm1.mp3','bgm2.mp3'], i=0, a=new Audio(), btn=document.getElementById('bgmBtn');
+  a.preload='none'; a.src=list[0]; a.volume=0.6;
+  a.addEventListener('ended',function(){ i=(i+1)%list.length; a.src=list[i]; a.play().catch(function(){}); });
+  function ui(on){ btn.classList.toggle('on',on); btn.classList.toggle('off',!on); }
+  a.addEventListener('play',function(){ ui(true); });
+  a.addEventListener('pause',function(){ ui(false); });
+  var userOff=false; try{ userOff = localStorage.getItem('bgmOff')==='1'; }catch(e){}
+  window.bgmToggle=function(){
+    if(a.paused){ try{localStorage.removeItem('bgmOff');}catch(e){} a.play().catch(function(){}); }
+    else { try{localStorage.setItem('bgmOff','1');}catch(e){} a.pause(); }
+  };
+  if(!userOff){
+    // 열자마자 재생 시도 → 브라우저가 막으면 첫 터치/클릭에서 시작
+    a.play().catch(function(){
+      var go=function(e){ if(btn.contains(e.target)) return; a.play().catch(function(){}); rm(); };
+      var ev=['touchend','click','keydown'];
+      var rm=function(){ ev.forEach(function(n){ document.removeEventListener(n,go,true); }); };
+      ev.forEach(function(n){ document.addEventListener(n,go,true); });
+    });
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && !a.paused){ a.pause(); a._auto=true; } else if(!document.hidden && a._auto){ a._auto=false; try{ if(localStorage.getItem('bgmOff')!=='1') a.play().catch(function(){}); }catch(e){} } });
 })();
 </script>
 </body>
