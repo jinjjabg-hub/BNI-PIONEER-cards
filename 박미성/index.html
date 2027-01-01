@@ -7,14 +7,59 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>박미성 | 울림컴퍼니</title>
+<title>박미성 | 경영컨설팅·정부지원사업·사업계획서 · 울림컴퍼니</title>
+<meta name="description" content="자금조달·정부지원사업·기업인증·사업계획서·IR·브랜드 디자인까지, 국가공인 경영지도사 박미성 대표가 성장 전 과정을 설계합니다.">
+<link rel="canonical" href="https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/">
 <meta property="og:title" content="박미성 | 대표 · 울림컴퍼니">
 <meta property="og:description" content="기업의 가능성을 성과로 연결하는 비즈니스 성장 파트너">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jinjjabg-hub.github.io/NAMECARD/박미성/">
+<meta property="og:url" content="https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/">
+<!-- 검색엔진용 정보(JSON-LD). 이름·직함·전화·회사를 바꾸면 여기도 함께 고친다 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/",
+  "url": "https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/",
+  "name": "박미성 | 경영컨설팅·정부지원사업·사업계획서 · 울림컴퍼니",
+  "description": "자금조달·정부지원사업·기업인증·사업계획서·IR·브랜드 디자인까지, 국가공인 경영지도사 박미성 대표가 성장 전 과정을 설계합니다.",
+  "inLanguage": ["ko", "en", "ja", "zh"],
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/#person",
+    "name": "박미성",
+    "alternateName": ["Park Mi-sung"],
+    "jobTitle": "대표",
+    "image": "https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/profil.png",
+    "url": "https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/",
+    "telephone": "+82-10-9522-0350",
+    "knowsAbout": ["경영컨설팅", "정책자금", "정부지원사업", "기업인증", "사업계획서"],
+    "memberOf": {
+      "@type": "Organization",
+      "@id": "https://bnich.bizmy.net/pioneer/#org",
+      "name": "BNI 파이오니어 챕터",
+      "url": "https://bnich.bizmy.net/pioneer/"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "@id": "https://bnich.bizmy.net/%EB%B0%95%EB%AF%B8%EC%84%B1/#org",
+      "name": "울림컴퍼니",
+      "alternateName": "WOOLIM COMPANY",
+      "url": "https://woolim-site.vercel.app/",
+      "sameAs": [
+        "https://www.instagram.com/woolimcompany.official",
+        "https://www.instagram.com/wlc_0109/",
+        "https://blog.naver.com/ygamsjzys",
+        "https://blog.naver.com/wl_0109",
+        "https://www.threads.com/@wlc_0109"
+      ]
+    }
+  }
+}
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2.css">
 <style>
@@ -553,7 +598,7 @@ footer{background:var(--bg-dark3);text-align:center;padding:24px;border-top:1px 
     </button>
     <button class="btn btn-out" onclick="saveToCardbook({
       name:'박미성', nameEn:'Park Mi-sung', company:'울림컴퍼니', title:'대표', phone:'010-9522-0350',
-      chapter:'자이언츠', bni:'멤버', url:window.location.href
+      chapter:'파이오니어', bni:'멤버', url:window.location.href
     })">🗂️
       <span data-lang="kr" class="active">카드북에 저장</span>
       <span data-lang="en">Save to CardBook</span>
@@ -606,7 +651,7 @@ function setLang(lang){
 function shareCard(){
   if(navigator.share){
     navigator.share({
-      title: document.title,
+      title: '박미성 | 울림컴퍼니',
       text: document.querySelector('meta[property="og:description"]')?.content || '',
       url: window.location.href
     });
@@ -641,14 +686,15 @@ function saveContact(){
 <script>
 (function(){
   var LOG_URL = "https://script.google.com/macros/s/AKfycbz5VDYuWaAQiE9jxZ9r4dew_DgOyMuB_lj1P0K9YCtY1APweG-iKg7T5IZHqylLojbE/exec";
-  var SLUG = document.title;
+  /* 통계 이름표. 페이지 제목을 바꿔도 이 값은 그대로 둔다(바꾸면 조회·저장 수가 처음부터 다시 쌓인다) */
+  var SLUG = '박미성 | 울림컴퍼니';
   function dicaLog(type){
     try { fetch(LOG_URL + "?slug=" + encodeURIComponent(SLUG) + "&event=" + type, {mode:"no-cors"}); } catch(e){}
   }
   dicaLog('view');
 
   document.addEventListener('DOMContentLoaded', function(){
-    var saveBtn = document.querySelector('.btn-primary');
+    var saveBtn = document.querySelector('.btn[onclick^="saveContact"]');
     var cardBtn = document.querySelector('.btn-secondary');
     if (saveBtn) saveBtn.addEventListener('click', function(){ dicaLog('save_vcard'); });
     // 카드북 저장은 누른 순간이 아니라 실제로 저장에 성공했을 때만 센다

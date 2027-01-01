@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="BNI 파이오니어">
 <meta name="theme-color" content="#141414">
 <title>BNI 파이오니어 챕터 | 부산 비즈니스 모임</title>
+<meta name="description" content="부산의 사업자들이 업종별로 한 명씩 모여 서로의 고객을 소개하는 비즈니스 모임입니다. 매주 수요일 오전 6시 30분, 참관 신청을 받습니다.">
+<link rel="canonical" href="https://bnich.bizmy.net/pioneer/">
 <meta property="og:title" content="BNI 파이오니어 챕터 | 부산 비즈니스 모임">
 <meta property="og:description" content="친목이 아닌 비즈니스로. 업종별 1명, 매주 수요일 오전 6시 30분. 참관 신청 받습니다.">
 <meta property="og:image" content="https://jinjjabg-hub.github.io/BNI-PIONEER-cards/pioneer/og-logo.png">
@@ -17,6 +19,39 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jinjjabg-hub.github.io/BNI-PIONEER-cards/pioneer/">
+<!-- 검색엔진용 정보(JSON-LD). 챕터 이름·장소·SNS를 바꾸면 여기도 함께 고친다 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://bnich.bizmy.net/pioneer/",
+  "url": "https://bnich.bizmy.net/pioneer/",
+  "name": "BNI 파이오니어 챕터 | 부산 비즈니스 모임",
+  "description": "부산의 사업자들이 업종별로 한 명씩 모여 서로의 고객을 소개하는 비즈니스 모임입니다. 매주 수요일 오전 6시 30분, 참관 신청을 받습니다.",
+  "inLanguage": ["ko", "en", "ja", "zh"],
+  "mainEntity": {
+    "@type": "Organization",
+    "@id": "https://bnich.bizmy.net/pioneer/#org",
+    "name": "BNI 파이오니어 챕터",
+    "alternateName": "BNI Pioneer Chapter",
+    "url": "https://bnich.bizmy.net/pioneer/",
+    "logo": "https://bnich.bizmy.net/pioneer/icon-512.png",
+    "foundingDate": "2022-11-09",
+    "location": {
+      "@type": "Place",
+      "name": "아바니센트럴부산 3층",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "전포대로 133",
+        "addressLocality": "남구",
+        "addressRegion": "부산광역시",
+        "addressCountry": "KR"
+      }
+    },
+    "sameAs": ["https://www.instagram.com/bnibusan.pioneer/", "https://www.youtube.com/@bnibusan.pioneer"]
+  }
+}
+</script>
 <link rel="preload" href="../fonts/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +121,16 @@ nav {
   font-family: 'Paperlogy', 'Noto Sans KR', sans-serif;
 }
 .lang-btn.active { background: #FFFFFF; color: #141414; border-color: #FFFFFF; }
+
+
+/* ── BGM 버튼 ── */
+.bgm-btn { position: fixed; right: 14px; bottom: 16px; z-index: 150; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: rgba(20,20,20,0.92); color: #fff; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.35); padding:0; }
+.bgm-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.bgm-btn .ic-off { display: none; }
+.bgm-btn.off .ic-on { display: none; }
+.bgm-btn.off .ic-off { display: block; }
+.bgm-btn.on { background: #C62020; border-color: #C62020; }
+@media (min-width: 481px) { .bgm-btn { right: calc(50% - 226px); } }
 
 /* ── HERO ── */
 .hero { margin-top: 54px; width: 100%; }
@@ -1414,6 +1459,35 @@ async function activateMandu() {
     const res = await firebase.auth().getRedirectResult();
     if (res && res.user) await _manduFinishActivate(res.user);
   } catch (e) { console.error(e); }
+})();
+</script>
+<button class="bgm-btn off" id="bgmBtn" type="button" aria-label="배경음악 / Music" onclick="bgmToggle()">
+  <svg class="ic-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.4-2.4-1.4-1.4-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4 2.4 2.4 1.4-1.4z"/></svg>
+</button>
+<script>
+(function(){
+  var list=['bgm1.mp3','bgm2.mp3'], i=0, a=new Audio(), btn=document.getElementById('bgmBtn');
+  a.preload='none'; a.src=list[0]; a.volume=0.6;
+  a.addEventListener('ended',function(){ i=(i+1)%list.length; a.src=list[i]; a.play().catch(function(){}); });
+  function ui(on){ btn.classList.toggle('on',on); btn.classList.toggle('off',!on); }
+  a.addEventListener('play',function(){ ui(true); });
+  a.addEventListener('pause',function(){ ui(false); });
+  var userOff=false; try{ userOff = localStorage.getItem('bgmOff')==='1'; }catch(e){}
+  window.bgmToggle=function(){
+    if(a.paused){ try{localStorage.removeItem('bgmOff');}catch(e){} a.play().catch(function(){}); }
+    else { try{localStorage.setItem('bgmOff','1');}catch(e){} a.pause(); }
+  };
+  if(!userOff){
+    // 열자마자 재생 시도 → 브라우저가 막으면 첫 터치/클릭에서 시작
+    a.play().catch(function(){
+      var go=function(e){ if(btn.contains(e.target)) return; a.play().catch(function(){}); rm(); };
+      var ev=['touchend','click','keydown'];
+      var rm=function(){ ev.forEach(function(n){ document.removeEventListener(n,go,true); }); };
+      ev.forEach(function(n){ document.addEventListener(n,go,true); });
+    });
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && !a.paused){ a.pause(); a._auto=true; } else if(!document.hidden && a._auto){ a._auto=false; try{ if(localStorage.getItem('bgmOff')!=='1') a.play().catch(function(){}); }catch(e){} } });
 })();
 </script>
 </body>
