@@ -7,7 +7,7 @@
   1) 카톡 미리보기·탭 제목: 카톡은 자바스크립트를 읽지 못해서, 아래 태그에 챕터명과 주소를 직접 적습니다.
   2) CONFIG: 화면에 나오는 값. 비워 두면 "확정되는 대로 안내드립니다"로 나옵니다.
   ※ 일시·장소·참가비·식순·조찬 날짜는 세 챕터 공통 값입니다.
-     pioneer1, giants, ocean 세 폴더의 파일에 같은 값을 넣습니다.
+     pioneer1, giants, ocean, symposium 네 폴더의 파일에 같은 값을 넣습니다.
 ============================================================== -->
 <title>부산 비즈니스 심포지엄 참가 신청 · BNI 멤버</title>
 <meta name="description" content="AI 활용 · 성장 사례 · 원하는 업종과의 연결 | BNI 멤버 초대">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://bnich.bizmy.net/bnimember/">
 <meta property="og:title" content="부산 비즈니스 심포지엄에 초대합니다">
-<meta property="og:description" content="2027년 1월 21일(목) 오후 1시 · BPEX 부산항국제전시컨벤션센터 | BNI 멤버 초대">
+<meta property="og:description" content="2027년 1월 21일(목) 오후 1시 · 그랜드모먼트 B4층 클래식홀 | BNI 멤버 초대">
 <meta property="og:image" content="https://bnich.bizmy.net/bnimember/og-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,16 +27,16 @@ const CONFIG = {
   /* ---- 챕터마다 다른 값 ---- */
   chapter:    '타챕터',        // 화면에 쓰는 챕터명
   chapterKey: '타챕터',        // 응답 시트 '챕터' 열에 기록되는 값
-  who: 'BNI 멤버',  whose: '초대해 주신 분의 BNI 챕터',  askInviterChapter: true,   // 챕터 없이 쓰는 페이지: 문구를 바꾸고 초대해 주신 분의 챕터를 묻습니다
+  who: 'BNI 멤버 대표님을 초대합니다',  foot: 'BNI 멤버',  askOwnChapter: true,   // 챕터 없이 쓰는 페이지: 다른 챕터 멤버가 직접 참석 (소속 챕터를 묻습니다)
   account: { bank: '', number: '', holder: '' },   // 입금 계좌 (챕터별, 정해지기 전에는 비워 둡니다)
   contact: { name: '', phone: '' },                // 문의 담당자 이름·전화 (정해지기 전에는 비워 둡니다)
 
   /* ---- 세 챕터 공통 값 ---- */
   event: {
     date:     '2027년 1월 21일(목) 오후 1시 ~ 4시 (등록 12시 30분부터)',    // 일시.  예) '0000년 0월 0일(요일) 오전 0시 ~ 0시'
-    place:    'BPEX 부산항국제전시컨벤션센터 컨퍼런스 A.F홀',    // 장소 이름.  예) '행사장 이름'
-    mapQuery: 'BPEX 부산항국제전시컨벤션센터',    // 주소가 없을 때 쓰는 네이버 지도 검색어 (홀 이름은 빼야 검색됩니다)
-    address:  '',    // 주소 (네이버 지도 연결에 씁니다).  예) '부산시 ○○구 ○○로 00'
+    place:    '그랜드모먼트 B4층 클래식홀',    // 장소 이름.  예) '행사장 이름'
+    mapQuery: '부산 남구 황령대로 401-9',    // 주소가 없을 때 쓰는 네이버 지도 검색어 (홀 이름은 빼야 검색됩니다)
+    address:  '부산 남구 황령대로 401-9',    // 주소 (네이버 지도 연결에 씁니다).  예) '부산시 ○○구 ○○로 00'
     fee:      '5만원',    // 참가비.  예) '0만원'
     // 식순. label=영문 이름표, title=제목, speaker=연사(확정된 분만), desc=한 줄 설명
     program:  [
@@ -61,7 +61,7 @@ const CONFIG = {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8102e'/%3E%3Cpath d='M9 21 16 10l7 11' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='21' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='10' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='21' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="poster.webp" as="image" fetchpriority="high">
+<link rel="preload" href="poster-v2.webp" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:'Paperlogy';src:url('Paperlogy-4Regular.woff2') format('woff2');font-weight:400;font-display:swap;}
 @font-face{font-family:'Paperlogy';src:url('Paperlogy-7Bold.woff2') format('woff2');font-weight:700 900;font-display:swap;}
@@ -267,10 +267,10 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
 <div class="card">
 
   <header class="hero">
-    <img class="hero-bg" src="poster.webp" alt="부산 비즈니스 심포지엄 BUSINESS NEXT BUSAN 2027. 부산의 기업가들이 한자리에 모이는 최대 규모의 비즈니스 네트워킹. 2027년 1월 21일(목) BPEX 부산항국제전시컨벤션센터. 13:00 비즈니스 네트워킹, 14:00–16:00 공식 심포지엄." width="1086" height="1448" fetchpriority="high">
+    <img class="hero-bg" src="poster-v2.webp" alt="부산 비즈니스 심포지엄 BUSINESS NEXT BUSAN 2027. 부산의 기업가들이 한자리에 모이는 최대 규모의 비즈니스 네트워킹. 2027년 1월 21일(목) 13:00 비즈니스 네트워킹, 14:00–16:00 공식 심포지엄. 그랜드모먼트 B4 클래식홀(부산 남구 황령대로 401-9)." width="1086" height="1536" fetchpriority="high">
     <div class="hero-txt">
       <div class="hero-label">BNI BUSAN · INVITATION</div>
-      <p class="hero-invite"><span data-who>BNI <span data-chapter></span> 챕터</span>가 대표님을 초대합니다</p>
+      <p class="hero-invite"><span data-who>BNI <span data-chapter></span> 챕터가 대표님을 초대합니다</span></p>
       <h1 class="hero-title">부산 비즈니스<br>심포지엄</h1>
       <p class="hero-line">AI 활용 · 성장 사례 · 원하는 업종과의 연결</p>
       <dl class="hero-meta">
@@ -372,10 +372,10 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
           <p class="err" id="e-inviter" role="alert" hidden></p>
         </div>
 
-        <div class="field" id="g-inviterChapter" hidden>
-          <label for="inviterChapter">초대해 주신 분의 챕터 <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="inviterChapter" name="inviterChapter" autocomplete="off" enterkeyhint="next" maxlength="20" placeholder="예) ○○ 챕터">
-          <p class="err" id="e-inviterChapter" role="alert" hidden></p>
+        <div class="field" id="g-ownChapter" hidden>
+          <label for="ownChapter">소속 챕터 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="ownChapter" name="ownChapter" autocomplete="off" enterkeyhint="next" maxlength="20" placeholder="예) ○○ 챕터">
+          <p class="err" id="e-ownChapter" role="alert" hidden></p>
         </div>
 
         <fieldset class="field" id="g-wanted" aria-describedby="h-wanted">
@@ -404,8 +404,8 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
           <input type="text" id="goalLine" name="goalLine" autocomplete="off" enterkeyhint="done" maxlength="120" placeholder="예) 부산·경남 신규 거래처 확보">
         </div>
 
-        <div class="field" id="g-breakfast">
-          <label class="check"><input type="checkbox" id="breakfast" name="breakfast" value="희망"><span>행사 후 <span data-whose>BNI <span data-chapter></span> 챕터</span> 조찬 모임 방문 안내를 받겠습니다. <em>(선택)</em></span></label>
+        <div class="field" id="g-breakfast" data-visitor-only>
+          <label class="check"><input type="checkbox" id="breakfast" name="breakfast" value="희망"><span>행사 후 BNI <span data-chapter></span> 챕터 조찬 모임 방문 안내를 받겠습니다. <em>(선택)</em></span></label>
         </div>
 
         <div class="consent" id="g-agree">
@@ -422,8 +422,8 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
                 <li><b>보유 기간</b> 행사 종료 후 6개월까지 보관한 뒤 파기합니다. 그 전이라도 삭제를 원하시면 문의 번호로 요청해 주세요.</li>
                 <li><b>동의 거부</b> 동의를 거부하실 수 있습니다. 다만 동의하지 않으시면 참가 신청이 접수되지 않습니다.</li>
               </ol>
-              <h4>조찬 모임 방문 안내 (선택)</h4>
-              <p>체크하신 분께만, 행사 후 <span data-whose>BNI <span data-chapter></span> 챕터</span> 담당자가 조찬 모임 방문 일정을 전화·문자로 안내드립니다. 이 안내에는 이름·연락처·회사명·주력 사업만 쓰입니다. 체크하지 않으셔도 참가 신청에는 아무 영향이 없습니다.</p>
+              <h4 data-visitor-only>조찬 모임 방문 안내 (선택)</h4>
+              <p data-visitor-only>체크하신 분께만, 행사 후 BNI <span data-chapter></span> 챕터 담당자가 조찬 모임 방문 일정을 전화·문자로 안내드립니다. 이 안내에는 이름·연락처·회사명·주력 사업만 쓰입니다. 체크하지 않으셔도 참가 신청에는 아무 영향이 없습니다.</p>
             </div>
           </details>
           <p class="err" id="e-agree" role="alert" hidden></p>
@@ -454,13 +454,13 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
       </div>
     </section>
 
-    <section class="sec sec-light" id="after" aria-labelledby="after-t" style="padding-top:8px">
+    <section class="sec sec-light" id="after" data-visitor-only aria-labelledby="after-t" style="padding-top:8px">
       <div class="sec-label">AFTER</div>
       <h2 class="sec-title" id="after-t">행사 후에도 연결은 이어집니다</h2>
       <div class="after-card">
         <span class="ico-chip"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
         <div>
-          <p>행사 다음 주와 2월 초, <span data-whose>BNI <span data-chapter></span> 챕터</span> 조찬 모임에 방문하실 수 있습니다. 멤버들이 실제로 서로를 어떻게 소개하는지 직접 보실 수 있는 자리입니다.</p>
+          <p>행사 다음 주와 2월 초, BNI <span data-chapter></span> 챕터 조찬 모임에 방문하실 수 있습니다. 멤버들이 실제로 서로를 어떻게 소개하는지 직접 보실 수 있는 자리입니다.</p>
           <p class="after-date" id="after-date"></p>
           <p class="after-note">신청서에서 '조찬 모임 방문 안내'를 고르시면 따로 알려 드립니다.</p>
         </div>
@@ -488,7 +488,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
 
   </main>
 
-  <footer class="foot"><span data-who>BNI <span data-chapter></span> 챕터</span> · 부산 비즈니스 심포지엄</footer>
+  <footer class="foot"><span data-foot>BNI <span data-chapter></span> 챕터</span> · 부산 비즈니스 심포지엄</footer>
 </div>
 
 <div class="cta" id="cta"><a class="btn btn-main" href="#apply">참가 신청하기</a></div>
@@ -540,14 +540,17 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
   function telHref(p) { return 'tel:' + String(p).replace(/[^0-9+]/g, ''); }
 
   /* ---------- 1. 챕터명 ---------- */
-  /* 특정 챕터 없이 쓰는 페이지(다른 챕터 멤버가 초대한 분): 문구를 통째로 바꾸고, 초대해 주신 분의 챕터를 묻습니다 */
+  /* 특정 챕터 없이 쓰는 페이지(다른 챕터 멤버가 직접 참석): 문구를 바꾸고, 참석하는 분의 소속 챕터를 묻습니다 */
   if (C.who) { $$('[data-who]').forEach(function (el) { el.textContent = C.who; }); }
-  if (C.whose) { $$('[data-whose]').forEach(function (el) { el.textContent = C.whose; }); }
-  if (C.askInviterChapter) {
-    $('#g-inviterChapter').hidden = false;
-    $('#inviterChapter').setAttribute('required', '');
-    $('#inviterChapter').setAttribute('aria-required', 'true');
-    $('#inviter').maxLength = 12;   /* 시트 '초대자' 칸(40자)에 "이름 (챕터)"를 함께 담기 위해 */
+  if (C.foot) { $$('[data-foot]').forEach(function (el) { el.textContent = C.foot; }); }
+  if (C.askOwnChapter) {
+    $('#g-ownChapter').hidden = false;
+    $('#ownChapter').required = true;
+    $('#ownChapter').setAttribute('aria-required', 'true');
+    $('#g-inviter').hidden = true;                 /* 본인이 참석하므로 초대자는 묻지 않습니다 */
+    $('#inviter').required = false;
+    $('#inviter').setAttribute('aria-required', 'false');
+    $$('[data-visitor-only]').forEach(function (el) { el.hidden = true; });   /* 챕터 조찬 방문 안내는 비지터용 */
   }
   $$('[data-chapter]').forEach(function (el) { el.textContent = C.chapter; });
 
@@ -685,7 +688,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     if (!g || !e) return;
     e.hidden = true; e.textContent = ''; g.classList.remove('invalid');
   }
-  ['name', 'phone', 'company', 'industry', 'inviter', 'inviterChapter'].forEach(function (k) {
+  ['name', 'phone', 'company', 'industry', 'inviter', 'ownChapter'].forEach(function (k) {
     $('#' + k).addEventListener('input', function () { clearErr(k); this.removeAttribute('aria-invalid'); });
   });
   ['wanted1', 'wanted2', 'wanted3'].forEach(function (id) { $('#' + id).addEventListener('input', function () { clearErr('wanted'); $('#wanted1').removeAttribute('aria-invalid'); }); });
@@ -702,8 +705,8 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     if (!normalizePhone($('#phone').value)) errs.push(['phone', 'phone', '연락처를 확인해 주세요. (예: 010-1234-5678)']);
     if (!clean($('#company').value)) errs.push(['company', 'company', '회사명을 적어 주세요.']);
     if (!clean($('#industry').value)) errs.push(['industry', 'industry', '주력 사업·서비스를 적어 주세요.']);
-    if (!clean($('#inviter').value)) errs.push(['inviter', 'inviter', '초대해 주신 분 성함을 적어 주세요.']);
-    if (C.askInviterChapter && !clean($('#inviterChapter').value)) errs.push(['inviterChapter', 'inviterChapter', '초대해 주신 분의 챕터 이름을 적어 주세요.']);
+    if (C.askOwnChapter && !clean($('#ownChapter').value)) errs.push(['ownChapter', 'ownChapter', '소속 챕터 이름을 적어 주세요.']);
+    if (!C.askOwnChapter && !clean($('#inviter').value)) errs.push(['inviter', 'inviter', '초대해 주신 분 성함을 적어 주세요.']);
     if (!wantedList().length) errs.push(['wanted', 'wanted1', '소개받고 싶은 업종을 1개 이상 적어 주세요.']);
     if (!$('#agree').checked) errs.push(['agree', 'agree', '개인정보 수집·이용에 동의해 주세요.']);
     return errs;
@@ -747,7 +750,7 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     ev.preventDefault();
     if (submitting) return;
     $('#fail').hidden = true;
-    ['name', 'phone', 'company', 'industry', 'inviter', 'inviterChapter', 'wanted', 'agree'].forEach(clearErr);
+    ['name', 'phone', 'company', 'industry', 'inviter', 'ownChapter', 'wanted', 'agree'].forEach(clearErr);
     var errs = validate();
     if (errs.length) {
       errs.forEach(function (e) { setErr(e[0], e[2]); var el = $('#' + e[1]); if (el) el.setAttribute('aria-invalid', 'true'); });
@@ -766,12 +769,12 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--gol
     data.append('company', clean($('#company').value));
     data.append('industry', clean($('#industry').value));
     data.append('years', clean($('#years').value));
-    data.append('inviter', clean($('#inviter').value) + (C.askInviterChapter ? ' (' + clean($('#inviterChapter').value) + ')' : ''));
+    data.append('inviter', C.askOwnChapter ? '본인 참석 · ' + clean($('#ownChapter').value) : clean($('#inviter').value));
     data.append('wanted', wantedList().join(', '));
     ['wanted1', 'wanted2', 'wanted3'].forEach(function (id, i) { data.append('want' + (i + 1), clean($('#' + id).value)); });
     data.append('goals', goalsList().join(', '));
     data.append('goalLine', clean($('#goalLine').value));
-    data.append('breakfast', $('#breakfast').checked ? '희망' : '');
+    data.append('breakfast', (!C.askOwnChapter && $('#breakfast').checked) ? '희망' : '');
     data.append('agree', '동의');
     data.append('homepage', $('#homepage').value);
 
